@@ -30,16 +30,16 @@ svg{display:block;width:100%;height:auto}
 const months=["Januari","Februari","Mars","April","Maj","Juni","Juli","Augusti","September","Oktober","November","December"];
 const pageIds=["426e378e-1f88-8140-be66-ce5e882a3847","426e378e-1f88-81e6-a774-d29abf764ead","426e378e-1f88-8137-a554-eb7aa3f8bd86","426e378e-1f88-8113-96cc-e52e2763e02b","426e378e-1f88-81f4-8a69-dea9a23795bb","426e378e-1f88-81eb-a821-db81214c4d13","426e378e-1f88-8118-88d3-d93bb96d1611","426e378e-1f88-8148-abfc-e029a351d879","426e378e-1f88-810d-9f63-c07ef1818e18","426e378e-1f88-81de-ac51-fb5f16007619","426e378e-1f88-817f-8ae6-d833f5748f04","426e378e-1f88-811d-956b-f94de1d98a3f"];
 const colors=["#527da7","#527da7","#659d78","#659d78","#659d78","#b58b3e","#b58b3e","#b58b3e","#ba7951","#ba7951","#ba7951","#527da7"];
-const svg=document.querySelector("svg"), current=new Date().getMonth();
+const svg=document.querySelector("svg"), current=new Date().getMonth(), selected=new URLSearchParams(location.search).get("month");
 const point=(radius,degrees)=>[180+radius*Math.cos(degrees*Math.PI/180),180+radius*Math.sin(degrees*Math.PI/180)];
 const markup=months.map((month,i)=>{
  const start=i*30-105,end=start+30;
  const [x1,y1]=point(166,start),[x2,y2]=point(166,end),[x3,y3]=point(86,end),[x4,y4]=point(86,start),[tx,ty]=point(127,start+15);
  const path=`M ${x1} ${y1} A 166 166 0 0 1 ${x2} ${y2} L ${x3} ${y3} A 86 86 0 0 0 ${x4} ${y4} Z`;
  const url="https://app.notion.com/p/"+pageIds[i].replaceAll("-","");
- return `<a class="month" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Öppna ${month} i Notion"><title>${month}</title><path d="${path}" fill="${colors[i]}" stroke="white" stroke-width="${i===current?5:2}"/><text x="${tx}" y="${ty+5}" font-size="12" font-weight="650" fill="white" text-anchor="middle">${month.slice(0,3).toUpperCase()}</text></a>`;
+ return `<a class="month" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Öppna ${month} i Notion"><title>${month}</title><path d="${path}" fill="${colors[i]}" stroke="white" stroke-width="${selected===String(i+1)?6:i===current?4:2}"/><text x="${tx}" y="${ty+5}" font-size="12" font-weight="650" fill="white" text-anchor="middle">${month.slice(0,3).toUpperCase()}</text></a>`;
 }).join("");
-svg.innerHTML=markup+'<text class="center" x="180" y="170" text-anchor="middle">Årshjul</text><text class="hint" x="180" y="194" text-anchor="middle">Välj månad</text>';
+svg.innerHTML=markup+`<a href="https://app.notion.com/p/426e378e1f8881fe9c7ed45b1a4478f2" target="_blank" rel="noopener noreferrer" aria-label="Visa alla aktiviteter"><circle cx="180" cy="180" r="83" fill="currentColor" opacity=".06"/><text class="center" x="180" y="170" text-anchor="middle">Alla</text><text class="hint" x="180" y="194" text-anchor="middle">Visa hela året</text></a>`;
 </script>
 </body>
 </html>
