@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Årshjul – Hem & familj</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light dark}
+body{margin:0;padding:16px 8px;display:grid;place-items:center;background:transparent;color:light-dark(#37352f,#efefef)}
+main{width:min(100%,520px);text-align:center}
+svg{display:block;width:100%;height:auto}
+.month path{transition:filter .15s,stroke-width .15s;cursor:pointer}
+.month:hover path,.month:focus-visible path{filter:brightness(1.13);stroke-width:4}
+.month:focus-visible{outline:none}
+.month:focus-visible path{stroke:#222}
+.month text,.month title{pointer-events:none}
+.center{font-size:23px;font-weight:650;fill:currentColor}
+.hint{font-size:12px;fill:currentColor;opacity:.76}
+.help{margin:0;color:inherit;font-size:12px;opacity:.7}
+@media(prefers-reduced-motion:reduce){.month path{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 360 360" role="group" aria-label="Klickbart årshjul, välj månad"></svg>
+<p class="help">Tryck på en månad för att öppna dess aktiviteter i Notion.</p>
+</main>
+<script>
+const months=["Januari","Februari","Mars","April","Maj","Juni","Juli","Augusti","September","Oktober","November","December"];
+const viewIds=["426e378e-1f88-81d5-857a-000cb2bb217d","426e378e-1f88-8191-b850-000c746b1a11","426e378e-1f88-81ea-b349-000c3782f110","426e378e-1f88-8156-b8ad-000cf58129af","426e378e-1f88-81a2-a729-000cd407eadd","426e378e-1f88-8102-b65a-000ce75ea0d4","426e378e-1f88-8143-9eaa-000c362cb805","426e378e-1f88-81a2-bb81-000c9f06fc6a","426e378e-1f88-81bb-9614-000ced112b9b","426e378e-1f88-81f5-8c82-000c52553f52","426e378e-1f88-8131-baf4-000c43ffc224","426e378e-1f88-81b2-b7ef-000c4b716fe3"];
+const colors=["#527da7","#527da7","#659d78","#659d78","#659d78","#b58b3e","#b58b3e","#b58b3e","#ba7951","#ba7951","#ba7951","#527da7"];
+const svg=document.querySelector("svg"), current=new Date().getMonth();
+const point=(radius,degrees)=>[180+radius*Math.cos(degrees*Math.PI/180),180+radius*Math.sin(degrees*Math.PI/180)];
+const markup=months.map((month,i)=>{
+ const start=i*30-105,end=start+30;
+ const [x1,y1]=point(166,start),[x2,y2]=point(166,end),[x3,y3]=point(86,end),[x4,y4]=point(86,start),[tx,ty]=point(127,start+15);
+ const path=`M ${x1} ${y1} A 166 166 0 0 1 ${x2} ${y2} L ${x3} ${y3} A 86 86 0 0 0 ${x4} ${y4} Z`;
+ const url="https://www.notion.so/426e378e1f8881fe9c7ed45b1a4478f2?v="+viewIds[i].replaceAll("-","");
+ return `<a class="month" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Öppna ${month} i Notion"><title>${month}</title><path d="${path}" fill="${colors[i]}" stroke="white" stroke-width="${i===current?5:2}"/><text x="${tx}" y="${ty+5}" font-size="12" font-weight="650" fill="white" text-anchor="middle">${month.slice(0,3).toUpperCase()}</text></a>`;
+}).join("");
+svg.innerHTML=markup+'<text class="center" x="180" y="170" text-anchor="middle">Årshjul</text><text class="hint" x="180" y="194" text-anchor="middle">Välj månad</text>';
+</script>
+</body>
+</html>
