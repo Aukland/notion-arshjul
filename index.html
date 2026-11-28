@@ -36,7 +36,7 @@ const markup=months.map((month,i)=>{
  const start=i*30-105,end=start+30;
  const [x1,y1]=point(166,start),[x2,y2]=point(166,end),[x3,y3]=point(86,end),[x4,y4]=point(86,start),[tx,ty]=point(127,start+15);
  const path=`M ${x1} ${y1} A 166 166 0 0 1 ${x2} ${y2} L ${x3} ${y3} A 86 86 0 0 0 ${x4} ${y4} Z`;
- const url="https://www.notion.so/"+pageIds[i].replaceAll("-","");
+ const url="https://app.notion.com/p/"+pageIds[i].replaceAll("-","");
  return `<a class="month" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Öppna ${month} i Notion"><title>${month}</title><path d="${path}" fill="${colors[i]}" stroke="white" stroke-width="${i===current?5:2}"/><text x="${tx}" y="${ty+5}" font-size="12" font-weight="650" fill="white" text-anchor="middle">${month.slice(0,3).toUpperCase()}</text></a>`;
 }).join("");
 svg.innerHTML=markup+'<text class="center" x="180" y="170" text-anchor="middle">Årshjul</text><text class="hint" x="180" y="194" text-anchor="middle">Välj månad</text>';
