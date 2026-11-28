@@ -28,7 +28,7 @@ svg{display:block;width:100%;height:auto}
 </main>
 <script>
 const months=["Januari","Februari","Mars","April","Maj","Juni","Juli","Augusti","September","Oktober","November","December"];
-const viewIds=["426e378e-1f88-81d5-857a-000cb2bb217d","426e378e-1f88-8191-b850-000c746b1a11","426e378e-1f88-81ea-b349-000c3782f110","426e378e-1f88-8156-b8ad-000cf58129af","426e378e-1f88-81a2-a729-000cd407eadd","426e378e-1f88-8102-b65a-000ce75ea0d4","426e378e-1f88-8143-9eaa-000c362cb805","426e378e-1f88-81a2-bb81-000c9f06fc6a","426e378e-1f88-81bb-9614-000ced112b9b","426e378e-1f88-81f5-8c82-000c52553f52","426e378e-1f88-8131-baf4-000c43ffc224","426e378e-1f88-81b2-b7ef-000c4b716fe3"];
+const pageIds=["426e378e-1f88-8140-be66-ce5e882a3847","426e378e-1f88-81e6-a774-d29abf764ead","426e378e-1f88-8137-a554-eb7aa3f8bd86","426e378e-1f88-8113-96cc-e52e2763e02b","426e378e-1f88-81f4-8a69-dea9a23795bb","426e378e-1f88-81eb-a821-db81214c4d13","426e378e-1f88-8118-88d3-d93bb96d1611","426e378e-1f88-8148-abfc-e029a351d879","426e378e-1f88-810d-9f63-c07ef1818e18","426e378e-1f88-81de-ac51-fb5f16007619","426e378e-1f88-817f-8ae6-d833f5748f04","426e378e-1f88-811d-956b-f94de1d98a3f"];
 const colors=["#527da7","#527da7","#659d78","#659d78","#659d78","#b58b3e","#b58b3e","#b58b3e","#ba7951","#ba7951","#ba7951","#527da7"];
 const svg=document.querySelector("svg"), current=new Date().getMonth();
 const point=(radius,degrees)=>[180+radius*Math.cos(degrees*Math.PI/180),180+radius*Math.sin(degrees*Math.PI/180)];
@@ -36,7 +36,7 @@ const markup=months.map((month,i)=>{
  const start=i*30-105,end=start+30;
  const [x1,y1]=point(166,start),[x2,y2]=point(166,end),[x3,y3]=point(86,end),[x4,y4]=point(86,start),[tx,ty]=point(127,start+15);
  const path=`M ${x1} ${y1} A 166 166 0 0 1 ${x2} ${y2} L ${x3} ${y3} A 86 86 0 0 0 ${x4} ${y4} Z`;
- const url="https://www.notion.so/426e378e1f888132994ff8e70b73184a?v="+viewIds[i].replaceAll("-","");
+ const url="https://www.notion.so/"+pageIds[i].replaceAll("-","");
  return `<a class="month" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Öppna ${month} i Notion"><title>${month}</title><path d="${path}" fill="${colors[i]}" stroke="white" stroke-width="${i===current?5:2}"/><text x="${tx}" y="${ty+5}" font-size="12" font-weight="650" fill="white" text-anchor="middle">${month.slice(0,3).toUpperCase()}</text></a>`;
 }).join("");
 svg.innerHTML=markup+'<text class="center" x="180" y="170" text-anchor="middle">Årshjul</text><text class="hint" x="180" y="194" text-anchor="middle">Välj månad</text>';
