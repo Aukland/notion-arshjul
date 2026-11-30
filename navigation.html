@@ -4,85 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hem &amp; familj – navigation</title>
-<style>
-:root {
-    color-scheme:light dark;
-    --fg:#37352f;
-    --card:#f3f2ef;
-    --border:#e5e3df;
-    --muted:#777
-}
- @media(prefers-color-scheme:dark) {
-    :root {
-    --fg:#dedede;
-    --card:#292929;
-    --border:#383838;
-    --muted:#aaa
-}
-
-}
-* {
-    box-sizing:border-box
-}
-body {
-    margin:0;
-    padding:8px;
-    font:15px system-ui,sans-serif;
-    color:var(--fg);
-    background:transparent
-}
-h2 {
-    font-size:12px;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin:5px 0 6px
-}
-.grid {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:6px
-}
-a {
-    min-height:48px;
-    padding:4px;
-    display:flex;
-    flex-direction:row;
-    justify-content:center;
-    align-items:center;
-    gap:6px;
-    border:1px solid var(--border);
-    border-radius:10px;
-    background:var(--card);
-    color:inherit;
-    text-decoration:none;
-    text-align:center;
-    font-weight:600;
-    font-size:12px
-}
-a:hover,a:focus-visible {
-    outline:2px solid #879d89;
-    outline-offset:-2px
-}
-svg {
-    width:19px;
-    height:19px;
-    flex-shrink:0
-}
-section+section {
-    margin-top:9px
-}
-html,body {
-    overflow:hidden;
-    touch-action:pan-y
-}
-body {
-    padding:4px
-}
-a {
-    min-height:44px
-}
-</style>
+<link rel="stylesheet" href="./css/navigation.css">
 </head>
 <body>
 <main>
@@ -147,9 +69,6 @@ a {
 </div>
 </section>
 </main>
-<script>
-const monthPages = ["426e378e-1f88-8140-be66-ce5e882a3847","426e378e-1f88-81e6-a774-d29abf764ead","426e378e-1f88-8137-a554-eb7aa3f8bd86","426e378e-1f88-8113-96cc-e52e2763e02b","426e378e-1f88-81f4-8a69-dea9a23795bb","426e378e-1f88-81eb-a821-db81214c4d13","426e378e-1f88-8118-88d3-d93bb96d1611","426e378e-1f88-8148-abfc-e029a351d879","426e378e-1f88-810d-9f63-c07ef1818e18","426e378e-1f88-81de-ac51-fb5f16007619","426e378e-1f88-817f-8ae6-d833f5748f04","426e378e-1f88-811d-956b-f94de1d98a3f"];
-document.getElementById("year-wheel").href="https://www.notion.so/"+monthPages[new Date().getMonth()].replaceAll("-","");
-</script>
+<script type="module" src="./js/navigation.js"></script>
 </body>
 </html>
